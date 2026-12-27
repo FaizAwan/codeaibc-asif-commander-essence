@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="COMMANDER ESSENCE — a premium dark amber perfume concept from Commander City. Scroll into the bottle, explore the collection, and build your fragrance in the studio.">
+<link rel="icon" href="data:,">
+<title>COMMANDER ESSENCE — Perfume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#070503; --coal:#0e0a06; --panel:#14100a; --line:rgba(232,184,106,.22);
+  --amber:#e8b86a; --amber2:#c98a2e; --cream:#f6ead6; --muted:#c9b493; --dim:#8f7d63;
+  --rose:#e58aa0; --radius:22px;
+  --bottom-pad:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--cream);font-family:Manrope,system-ui,sans-serif;overflow-x:hidden;padding-bottom:var(--bottom-pad)}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer;min-height:44px}
+a{color:inherit}
+::selection{background:var(--amber);color:#1a1002}
+
+/* ---------- nav ---------- */
+nav{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px clamp(16px,4vw,44px);background:linear-gradient(180deg,rgba(7,5,3,.88),rgba(7,5,3,0));backdrop-filter:blur(6px)}
+.brand{font-family:Anton,sans-serif;letter-spacing:.14em;font-size:clamp(15px,2.4vw,20px);text-decoration:none;white-space:nowrap}
+.brand span{color:var(--amber)}
+.navlinks{display:flex;gap:6px;align-items:center}
+.navlinks a{text-decoration:none;font-weight:700;font-size:14px;color:var(--muted);padding:12px 12px;border-radius:999px}
+.navlinks a:hover{color:var(--cream)}
+.cartbtn{background:var(--amber);color:#1c1204;border:0;border-radius:999px;padding:0 18px;font-weight:800;display:flex;align-items:center;gap:8px}
+.cartbtn b{background:#1c1204;color:var(--amber);border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px;padding:0 6px}
+@media(max-width:560px){.navlinks a{display:none}.brand{font-size:15px}}
+
+/* ---------- pinned 3d hero ---------- */
+.hero{height:320svh;position:relative}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center;
+  background:radial-gradient(90% 70% at 50% 62%,#2a1a07 0%,#140d05 46%,var(--black) 78%)}
+.glow{position:absolute;width:78vmin;height:78vmin;border-radius:50%;left:50%;top:56%;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(232,160,60,.5),rgba(180,105,20,.16) 45%,transparent 70%);filter:blur(10px);will-change:transform,opacity}
+.ring{position:absolute;left:50%;top:56%;width:74vmin;height:74vmin;border:1px solid rgba(232,184,106,.28);border-radius:50%;
+  transform:translate(-50%,-50%);will-change:transform,opacity}
+.ring.r2{width:92vmin;height:92vmin;border-color:rgba(232,184,106,.14)}
+.giant{position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);text-align:center;width:100%;pointer-events:none;will-change:transform,opacity}
+.giant .over{font-weight:800;letter-spacing:.62em;text-indent:.62em;font-size:clamp(12px,2.6vw,22px);color:var(--amber)}
+.giant h1{font-family:Anton,sans-serif;font-size:clamp(74px,17.5vw,270px);line-height:.92;letter-spacing:.01em;white-space:nowrap;
+  background:linear-gradient(180deg,#fff3d9 8%,#eebd77 48%,#8a5a17 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.giant .under{font-family:Georgia,serif;font-style:italic;font-size:clamp(16px,3vw,26px);color:var(--muted);margin-top:6px}
+.bottlewrap{position:absolute;left:50%;top:53%;transform:translate(-50%,-50%);will-change:transform;z-index:3}
+.bottle{height:min(64svh,600px);width:auto;max-width:94vw;object-fit:contain;
+  filter:drop-shadow(0 34px 44px rgba(0,0,0,.75));animation:floaty 5.5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-14px) rotate(.6deg)}}
+.hero-copy{position:absolute;z-index:4;left:50%;bottom:calc(34px + var(--bottom-pad));transform:translateX(-50%);text-align:center;width:min(92vw,640px);will-change:opacity,transform}
+.hero-copy p{color:var(--muted);font-size:clamp(15px,2.4vw,18px);line-height:1.55;font-weight:600}
+.hero-cta{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.btn{border-radius:999px;padding:0 26px;font-weight:800;font-size:15px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:50px;border:1px solid var(--line)}
+.btn.gold{background:linear-gradient(180deg,#f4cd86,#d99a35);color:#201304;border:0;box-shadow:0 12px 30px rgba(217,154,53,.35)}
+.btn.ghost{background:rgba(20,14,7,.55);color:var(--cream)}
+.side{position:absolute;top:50%;z-index:4;writing-mode:vertical-rl;letter-spacing:.4em;font-size:11px;font-weight:800;color:var(--dim);text-transform:uppercase}
+.side.l{left:18px;transform:translateY(-50%) rotate(180deg)}
+.side.r{right:18px;transform:translateY(-50%)}
+@media(max-width:640px){.side{display:none}.bottle{height:54svh}.giant{top:36%}.giant h1{font-size:19vw}.hero-copy{bottom:calc(22px + var(--bottom-pad))}.hero-cta{gap:8px}.hero-cta .btn{padding:0 18px;font-size:14px;min-height:48px}.scrollhint{display:none}}
+.scrollhint{position:absolute;z-index:4;right:clamp(16px,4vw,44px);bottom:calc(30px + var(--bottom-pad));color:var(--amber);
+  font-weight:800;letter-spacing:.28em;font-size:11px;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.scrollhint i{width:1px;height:44px;background:linear-gradient(var(--amber),transparent);display:block;animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(.3);transform-origin:top}55%{transform:scaleY(1)}100%{transform:scaleY(.3);transform-origin:bottom}}
+@media(max-width:640px){.scrollhint{display:none}}
+.inside{position:absolute;inset:0;z-index:5;display:grid;place-items:center;text-align:center;padding:24px;opacity:0;pointer-events:none;will-change:opacity}
+.inside .wash{position:absolute;inset:0;background:radial-gradient(80% 80% at 50% 50%,rgba(146,84,12,.55),rgba(7,5,3,.92) 78%)}
+.inside .in{position:relative}
+.inside small{letter-spacing:.5em;text-indent:.5em;font-weight:800;color:var(--amber);font-size:12px;text-transform:uppercase}
+.inside h2{font-family:Anton,sans-serif;font-size:clamp(44px,10vw,130px);line-height:.95;margin:12px 0;
+  background:linear-gradient(180deg,#fff3d9,#eebd77 55%,#96641d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.inside p{color:var(--cream);font-weight:600;font-size:clamp(15px,2.6vw,19px);max-width:560px;margin:0 auto;line-height:1.6}
+.notechips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.notechips span{border:1px solid var(--line);background:rgba(10,7,3,.6);border-radius:999px;padding:11px 18px;font-weight:800;font-size:14px;color:var(--amber)}
+.progress{position:absolute;left:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--amber2),#ffd98f);width:0;z-index:6}
+
+/* ---------- marquee ---------- */
+.marquee{border-block:1px solid var(--line);background:var(--coal);overflow:hidden;padding:14px 0}
+.marquee .track{display:flex;gap:44px;width:max-content;animation:slide 26s linear infinite;font-family:Anton,sans-serif;letter-spacing:.18em;font-size:17px;color:var(--muted);white-space:nowrap}
+.marquee b{color:var(--amber);font-weight:400}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section.block{padding:clamp(64px,10vw,120px) clamp(18px,5vw,64px);max-width:1280px;margin:0 auto}
+.kicker{letter-spacing:.42em;font-size:12px;font-weight:800;color:var(--amber);text-transform:uppercase}
+h2.big{font-family:Anton,sans-serif;font-size:clamp(42px,8.5vw,104px);line-height:.96;margin:14px 0 12px;text-transform:uppercase}
+h2.big em{font-family:Georgia,serif;font-style:italic;text-transform:none;font-weight:400;color:var(--amber);letter-spacing:0}
+.lede{color:var(--muted);font-size:clamp(16px,2.4vw,19px);line-height:1.65;max-width:640px;font-weight:500}
+.demotag{display:inline-block;margin-top:16px;border:1px dashed rgba(232,184,106,.5);color:var(--amber);border-radius:999px;padding:8px 16px;font-weight:800;font-size:13px}
+.reveal{transform:translateY(26px);transition:transform .8s ease}
+.reveal.on{transform:none}
+
+/* collection */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,#171008,#0b0704);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.card .pic{position:relative;background:radial-gradient(75% 70% at 50% 58%,#2b1c08,#070503 80%);padding:10px 10px 0}
+.card .pic img{height:380px;width:100%;object-fit:contain;transition:transform .6s ease}
+.card:hover .pic img{transform:translateY(-8px) scale(1.03)}
+.card .tag{position:absolute;top:16px;left:16px;background:rgba(10,7,3,.72);border:1px solid var(--line);color:var(--amber);
+  font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;border-radius:999px;padding:8px 13px}
+.card .body{padding:22px;display:flex;flex-direction:column;gap:9px;flex:1}
+.card h3{font-family:Anton,sans-serif;font-size:30px;letter-spacing:.03em;text-transform:uppercase}
+.card .notes{color:var(--muted);font-weight:600;line-height:1.55;font-size:15px}
+.card .pyr{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.card .pyr span{font-size:12px;font-weight:800;color:var(--dim);border:1px solid rgba(232,184,106,.18);padding:6px 10px;border-radius:999px}
+.card .row{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px}
+.price{font-size:21px;font-weight:800;color:var(--cream)}
+.price small{display:block;font-size:12px;color:var(--dim);font-weight:700;letter-spacing:.06em}
+.add{background:linear-gradient(180deg,#f4cd86,#d99a35);color:#201304;border:0;border-radius:999px;padding:0 22px;font-weight:800;min-height:50px}
+.add:active{transform:scale(.97)}
+
+/* studio */
+.studio{background:linear-gradient(180deg,#0d0905,#070503);border-block:1px solid var(--line)}
+.studio-inner{max-width:1280px;margin:0 auto;padding:clamp(64px,10vw,120px) clamp(18px,5vw,64px)}
+.studio-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,5vw,64px);margin-top:48px;align-items:start}
+@media(max-width:900px){.studio-grid{grid-template-columns:1fr}}
+.preview{position:sticky;top:84px;background:radial-gradient(78% 72% at 50% 56%,#2e1d08,#080503 82%);
+  border:1px solid var(--line);border-radius:28px;padding:26px 22px;text-align:center;overflow:hidden}
+@media(max-width:900px){.preview{position:static}}
+.preview img{height:min(46svh,440px);width:100%;object-fit:contain;transition:opacity .35s ease}
+.preview h3{font-family:Anton,sans-serif;font-size:clamp(28px,5vw,40px);text-transform:uppercase;margin-top:8px}
+.preview .blend{color:var(--amber);font-weight:700;margin-top:6px;line-height:1.55}
+.meter{margin:20px auto 4px;max-width:340px;text-align:left}
+.meter label{display:flex;justify-content:space-between;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.meter .bar{height:8px;border-radius:99px;background:rgba(232,184,106,.16);margin-top:8px;overflow:hidden}
+.meter .fill{height:100%;width:60%;border-radius:99px;background:linear-gradient(90deg,var(--amber2),#ffd98f);transition:width .45s ease}
+.controls{display:flex;flex-direction:column;gap:30px}
+.group h4{font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--amber);margin-bottom:14px;display:flex;gap:12px;align-items:center}
+.group h4::after{content:"";flex:1;height:1px;background:var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:var(--panel);color:var(--cream);border:1px solid var(--line);border-radius:999px;padding:0 20px;font-weight:700;font-size:15px;min-height:50px;transition:.2s}
+.chip small{display:block;font-size:11px;color:var(--dim);font-weight:700}
+.chip[aria-pressed="true"]{background:linear-gradient(180deg,#f4cd86,#d99a35);color:#201304;border-color:transparent}
+.chip[aria-pressed="true"] small{color:#5c3d0d}
+input[type=range]{width:100%;accent-color:var(--amber);height:44px}
+.rangelabels{display:flex;justify-content:space-between;color:var(--dim);font-weight:800;font-size:13px}
+.studio-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px}
+.studio-foot .price{font-size:28px}
+
+/* ritual */
+.ritual{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+@media(max-width:900px){.ritual{grid-template-columns:1fr}}
+.step{border-top:2px solid var(--amber2);padding-top:20px}
+.step b{font-family:Anton,sans-serif;font-size:52px;color:transparent;-webkit-text-stroke:1.5px var(--amber);display:block;line-height:1}
+.step h3{font-size:20px;margin:14px 0 8px}
+.step p{color:var(--muted);line-height:1.65;font-weight:500}
+
+/* banner + footer */
+.banner{margin:0 clamp(18px,5vw,64px);border:1px solid var(--line);border-radius:28px;overflow:hidden;position:relative;
+  background:radial-gradient(90% 140% at 15% 0%,#3a2409,#0a0603 65%);padding:clamp(36px,7vw,72px);text-align:center}
+.banner h2{font-family:Anton,sans-serif;font-size:clamp(36px,7.5vw,84px);line-height:.98;text-transform:uppercase}
+.banner h2 em{font-family:Georgia,serif;font-style:italic;text-transform:none;color:var(--amber);font-weight:400}
+.banner p{color:var(--muted);max-width:560px;margin:16px auto 26px;line-height:1.65;font-weight:500}
+footer{padding:44px clamp(18px,5vw,64px) calc(96px + var(--bottom-pad));display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--dim);font-weight:600;font-size:14px;max-width:1280px;margin:0 auto}
+footer .brand{color:var(--cream)}
+
+/* cart */
+.overlay{position:fixed;inset:0;background:rgba(3,2,1,.72);backdrop-filter:blur(4px);z-index:80;opacity:0;pointer-events:none;transition:.3s}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;z-index:90;top:0;right:0;height:100dvh;width:min(430px,94vw);background:#100b06;border-left:1px solid var(--line);
+  transform:translateX(105%);transition:transform .38s cubic-bezier(.22,.9,.3,1);display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer header{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--line)}
+.drawer header h3{font-family:Anton,sans-serif;font-size:26px;letter-spacing:.04em;text-transform:uppercase}
+.x{background:none;border:1px solid var(--line);color:var(--cream);width:46px;height:46px;border-radius:50%;font-size:19px}
+.items{flex:1;overflow-y:auto;padding:18px 22px;display:flex;flex-direction:column;gap:16px}
+.empty{text-align:center;color:var(--muted);padding:56px 10px;line-height:1.7;font-weight:600}
+.empty b{display:block;font-family:Anton,sans-serif;font-size:30px;color:var(--cream);text-transform:uppercase;margin-bottom:8px}
+.item{display:flex;gap:14px;border:1px solid var(--line);border-radius:18px;padding:12px;background:var(--panel)}
+.item img{width:62px;height:84px;object-fit:contain;background:rgba(232,184,106,.08);border-radius:12px}
+.item .info{flex:1;min-width:0}
+.item h4{font-size:16px}
+.item .sub{color:var(--dim);font-size:13px;font-weight:600;line-height:1.45;margin-top:3px}
+.item .line{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:40px;height:40px;min-height:40px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--cream);font-size:18px;font-weight:800}
+.qty b{min-width:26px;text-align:center}
+.remove{background:none;border:0;color:var(--rose);font-weight:800;font-size:13px;padding:10px 4px}
+.drawer footer{padding:20px 22px calc(20px + var(--bottom-pad));border-top:1px solid var(--line);display:block;max-width:none;margin:0}
+.total{display:flex;justify-content:space-between;font-size:19px;font-weight:800;margin-bottom:6px}
+.drawer footer .note{color:var(--dim);font-size:13px;font-weight:600;margin-bottom:16px}
+.drawer footer .btn{width:100%}
+.drawer footer .btn+.btn{margin-top:10px}
+
+.toast{position:fixed;z-index:70;left:50%;bottom:calc(24px + var(--bottom-pad));transform:translate(-50%,80px);opacity:0;transition:.35s;
+  background:#f4cd86;color:#201304;font-weight:800;border-radius:999px;padding:15px 24px;max-width:92vw;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.stickybar{position:fixed;z-index:55;left:14px;right:14px;bottom:calc(14px + var(--bottom-pad));display:none;gap:12px;align-items:center;justify-content:space-between;
+  background:rgba(24,17,9,.92);border:1px solid var(--line);border-radius:999px;padding:8px 8px 8px 22px;backdrop-filter:blur(10px)}
+.stickybar.show{display:flex}
+.stickybar b{font-size:16px}
+.stickybar small{display:block;color:var(--dim);font-weight:700;font-size:12px}
+@media(min-width:901px){.stickybar{left:auto;right:28px;min-width:360px}}
+
+@media(prefers-reduced-motion:reduce){
+  .bottle,.marquee .track,.scrollhint i{animation:none}
+  html{scroll-behavior:auto}
+  .reveal{transition:none;opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="#top">COMMANDER <span>ESSENCE</span></a>
+  <div class="navlinks">
+    <a href="#collection">Collection</a>
+    <a href="#studio">Fragrance Studio</a>
+    <a href="#ritual">The Ritual</a>
+    <button class="cartbtn" id="openCart" aria-label="Open cart">Cart <b id="cartCount">0</b></button>
+  </div>
+</nav>
+
+<!-- PINNED SCROLL-INTO-THE-BOTTLE HERO -->
+<header class="hero" id="top">
+  <div class="stage" id="stage">
+    <div class="glow" id="glow"></div>
+    <div class="ring" id="ring1"></div>
+    <div class="ring r2" id="ring2"></div>
+
+    <div class="giant" id="giant">
+      <div class="over">COMMANDER</div>
+      <h1>ESSENCE</h1>
+      <div class="under">wear the command</div>
+    </div>
+
+    <div class="bottlewrap" id="bottleWrap">
+      <img class="bottle" id="heroBottle" src="__IMG0__" alt="COMMANDER ESSENCE Amber Oud Royale perfume bottle with gold cap, floating in amber light" fetchpriority="high" decoding="async">
+    </div>
+
+    <div class="side l">Commander City · Karachi</div>
+    <div class="side r">Eau de Parfum · 50 ml</div>
+
+    <div class="hero-copy" id="heroCopy">
+      <p>A dark amber fragrance house from Commander City. Scroll — and step inside the bottle.</p>
+      <div class="hero-cta">
+        <a class="btn gold" href="#collection">Shop the collection</a>
+        <a class="btn ghost" href="#studio">Build your blend</a>
+      </div>
+    </div>
+
+    <div class="scrollhint" id="scrollHint">Scroll <i></i></div>
+
+    <div class="inside" id="inside" aria-hidden="true">
+      <div class="wash"></div>
+      <div class="in">
+        <small>You are inside</small>
+        <h2>THE AMBER</h2>
+        <p>Warm oud, golden saffron and deep amber — bottled like liquid evening light over Commander City.</p>
+        <div class="notechips"><span>Saffron</span><span>Oud</span><span>Amber</span><span>Leather</span></div>
+      </div>
+    </div>
+
+    <div class="progress" id="progress"></div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="marqueeTrack"></div></div>
+
+<!-- COLLECTION -->
+<section class="block" id="collection">
+  <div class="reveal">
+    <div class="kicker">The Collection</div>
+    <h2 class="big">Three scents.<br><em>one command.</em></h2>
+    <p class="lede">Each bottle is an eau de parfum built to last from morning briefing to midnight. Pick your character — or blend your own in the studio below.</p>
+    <span class="demotag">Demo prices in PKR — concept store</span>
+  </div>
+  <div class="grid" id="productGrid"></div>
+</section>
+
+<!-- FRAGRANCE STUDIO -->
+<div class="studio" id="studio">
+  <div class="studio-inner">
+    <div class="reveal">
+      <div class="kicker">Fragrance Studio</div>
+      <h2 class="big">Build your<br><em>own essence</em></h2>
+      <p class="lede">Choose a character, layer your top, heart and base notes, set the intensity — your blend updates live.</p>
+    </div>
+
+    <div class="studio-grid">
+      <div class="preview reveal">
+        <img id="studioImg" src="__IMG0__" alt="Your custom COMMANDER ESSENCE blend bottle preview" loading="lazy" decoding="async">
+        <h3 id="blendName">Amber Oud Royale</h3>
+        <p class="blend" id="blendNotes">Saffron · Rose · Oud</p>
+        <div class="meter">
+          <label><span>Longevity</span><span id="longevityText">8–10 hours</span></label>
+          <div class="bar"><div class="fill" id="longevityFill"></div></div>
+        </div>
+        <div class="meter">
+          <label><span>Projection</span><span id="projectionText">Strong</span></label>
+          <div class="bar"><div class="fill" id="projectionFill"></div></div>
+        </div>
+      </div>
+
+      <div class="controls reveal">
+        <div class="group">
+          <h4>1 · Character</h4>
+          <div class="chips" id="characterChips"></div>
+        </div>
+        <div class="group">
+          <h4>2 · Top note — the first impression</h4>
+          <div class="chips" id="topChips"></div>
+        </div>
+        <div class="group">
+          <h4>3 · Heart note — the soul</h4>
+          <div class="chips" id="heartChips"></div>
+        </div>
+        <div class="group">
+          <h4>4 · Base note — the trail you leave</h4>
+          <div class="chips" id="baseChips"></div>
+        </div>
+        <div class="group">
+          <h4>5 · Intensity</h4>
+          <input type="range" id="intensity" min="0" max="2" step="1" value="1" aria-label="Fragrance intensity">
+          <div class="rangelabels"><span>Soft</span><span>Balanced</span><span>Intense</span></div>
+        </div>
+        <div class="group">
+          <h4>6 · Bottle size</h4>
+          <div class="chips" id="sizeChips"></div>
+        </div>
+        <div class="studio-foot">
+          <div class="price" id="studioPrice">PKR 8,499<small>Demo price · 50 ml</small></div>
+          <button class="btn gold" id="addBlend">Add my blend to cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RITUAL -->
+<section class="block" id="ritual">
+  <div class="reveal">
+    <div class="kicker">The Ritual</div>
+    <h2 class="big">Wear it like<br><em>a commander</em></h2>
+  </div>
+  <div class="ritual">
+    <div class="step reveal"><b>01</b><h3>Warm points first</h3><p>Two sprays on the neck, one on each wrist. Body heat opens the saffron and citrus top notes within minutes.</p></div>
+    <div class="step reveal"><b>02</b><h3>Never rub</h3><p>Rubbing crushes the heart notes. Let the rose and oud settle on skin untouched — the scent builds in layers.</p></div>
+    <div class="step reveal"><b>03</b><h3>Leave a trail</h3><p>One final spray in the air, walk through it. The amber base stays on fabric long after you have left the room.</p></div>
+  </div>
+</section>
+
+<div class="banner reveal">
+  <div class="kicker">Commander City · Karachi</div>
+  <h2 style="margin-top:14px">Your scent<br><em>enters first.</em></h2>
+  <p>COMMANDER ESSENCE is a concept fragrance house for Commander City — dark amber, gold light, and a presence that arrives before you do.</p>
+  <a class="btn gold" href="#studio">Create your blend</a>
+</div>
+
+<footer>
+  <a class="brand" href="#top">COMMANDER <span>ESSENCE</span></a>
+  <span>Concept demo store · Prices shown in PKR are demo prices</span>
+  <span>Commander City, Karachi</span>
+</footer>
+
+<!-- CART -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart" aria-hidden="true">
+  <header><h3>Your Cart</h3><button class="x" id="closeCart" aria-label="Close cart">✕</button></header>
+  <div class="items" id="cartItems"></div>
+  <footer>
+    <div class="total"><span>Total</span><span id="cartTotal">PKR 0</span></div>
+    <p class="note">Demo cart — prices in PKR are demo prices. No payment is taken here.</p>
+    <button class="btn gold" id="copyOrder">Copy order summary</button>
+    <button class="btn ghost" id="clearCart">Clear cart</button>
+  </footer>
+</aside>
+
+<div class="stickybar" id="stickyBar">
+  <div><b id="stickyTotal">PKR 0</b><small id="stickyCount">0 items · demo prices</small></div>
+  <button class="btn gold" id="stickyOpen">View cart</button>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var fmt=function(n){return "PKR "+n.toLocaleString("en-PK")};
+
+/* ---------- marquee ---------- */
+(function(){
+  var words=["OUD","SAFFRON","AMBER","ROSE NOIR","BERGAMOT","LEATHER","MUSK","COMMANDER CITY"];
+  var html=words.map(function(w){return "<span>"+w+"</span><b>✦</b>"}).join("");
+  $("#marqueeTrack").innerHTML=html+html;
+})();
+
+/* ---------- pinned scroll into the bottle ---------- */
+(function(){
+  var hero=$(".hero"),wrap=$("#bottleWrap"),giant=$("#giant"),copy=$("#heroCopy"),
+      hint=$("#scrollHint"),inside=$("#inside"),glow=$("#glow"),r1=$("#ring1"),r2=$("#ring2"),bar=$("#progress");
+  var tiltX=0,tiltY=0,tX=0,tY=0;
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!reduced){
+    $("#stage").addEventListener("pointermove",function(e){
+      tY=(e.clientX/window.innerWidth-.5)*10;
+      tX=(e.clientY/window.innerHeight-.5)*-7;
+    });
+  }
+  function clamp(v){return Math.max(0,Math.min(1,v))}
+  function ease(v){return v*v*(3-2*v)}
+  function frame(){
+    var rect=hero.getBoundingClientRect();
+    var total=hero.offsetHeight-window.innerHeight;
+    var p=total>0?clamp(-rect.top/total):0;
+    tiltX+=(tX-tiltX)*.06; tiltY+=(tY-tiltY)*.06;
+    /* camera dives: bottle grows from hero size to filling the screen */
+    var dive=ease(clamp(p/0.78));
+    var scale=1+dive*2.55;
+    var y=dive*7; /* vh drift down as we enter the glass */
+    wrap.style.transform="translate(-50%,-50%) translateY("+y+"vh) perspective(900px) rotateX("+tiltX*(1-dive)+"deg) rotateY("+tiltY*(1-dive)+"deg) scale("+scale+")";
+    wrap.style.opacity=String(1-ease(clamp((p-0.8)/0.16)));
+    giant.style.transform="translate(-50%,-50%) scale("+(1+dive*0.55)+")";
+    giant.style.opacity=String(1-ease(clamp(p/0.42)));
+    copy.style.opacity=String(1-ease(clamp(p/0.22)));
+    copy.style.transform="translateX(-50%) translateY("+(p*60)+"px)";
+    copy.style.pointerEvents=p>0.1?"none":"auto";
+    hint.style.opacity=String(1-ease(clamp(p/0.15)));
+    glow.style.transform="translate(-50%,-50%) scale("+(1+dive*2.1)+")";
+    glow.style.opacity=String(0.85+dive*0.15);
+    r1.style.transform="translate(-50%,-50%) scale("+(1+dive*1.5)+") rotate("+(p*40)+"deg)";
+    r2.style.transform="translate(-50%,-50%) scale("+(1+dive*1.1)+") rotate("+(-p*26)+"deg)";
+    r1.style.opacity=r2.style.opacity=String(1-ease(clamp((p-0.55)/0.3)));
+    var inn=ease(clamp((p-0.72)/0.24));
+    inside.style.opacity=String(inn);
+    inside.setAttribute("aria-hidden",inn>0.5?"false":"true");
+    bar.style.width=(p*100)+"%";
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+/* ---------- reveal ---------- */
+(function(){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}});
+  },{threshold:0.05,rootMargin:'0px 0px 120% 0px'});
+  document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
+})();
+
+/* ---------- data ---------- */
+var PRODUCTS=[
+ {id:"amber",name:"Amber Oud Royale",img:"__IMG0__",tag:"Signature",price:8499,
+  notes:"Golden saffron over deep oud and warm amber. The original Commander scent — bold, warm, unforgettable.",
+  pyr:["Saffron","Oud","Amber"],alt:"Amber Oud Royale perfume bottle with gold cap and amber liquid"},
+ {id:"rose",name:"Rose Noir",img:"__IMG1__",tag:"After Dark",price:7999,
+  notes:"Dark rose and blackcurrant wrapped in musk. Elegant by day, magnetic by night.",
+  pyr:["Blackcurrant","Rose","Musk"],alt:"Rose Noir perfume bottle with rose-gold cap among red rose petals"},
+ {id:"citrus",name:"Citrus Command",img:"__IMG2__",tag:"Fresh",price:6499,
+  notes:"Bergamot and neroli with a clean cedar finish. Sharp, bright, boardroom-ready.",
+  pyr:["Bergamot","Neroli","Cedar"],alt:"Citrus Command perfume bottle with golden liquid, bergamot slices and green leaves"}
+];
+
+/* ---------- cart ---------- */
+var cart=[]; /* {key,name,sub,price,img,qty} */
+function cartTotals(){
+  var count=0,total=0;
+  cart.forEach(function(i){count+=i.qty;total+=i.qty*i.price});
+  return{count:count,total:total};
+}
+function toast(msg){
+  var t=$("#toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},2600);
+}
+function addToCart(item){
+  var found=null;
+  cart.forEach(function(i){if(i.key===item.key)found=i});
+  if(found)found.qty++;else{var c={};for(var k in item)c[k]=item[k];c.qty=1;cart.push(c)}
+  renderCart();
+  toast(item.name+" added to cart");
+}
+function renderCart(){
+  var box=$("#cartItems"),t=cartTotals();
+  $("#cartCount").textContent=t.count;
+  $("#cartTotal").textContent=fmt(t.total);
+  var bar=$("#stickyBar");
+  if(t.count>0){bar.classList.add("show")}else{bar.classList.remove("show")}
+  $("#stickyTotal").textContent=fmt(t.total);
+  $("#stickyCount").textContent=t.count+(t.count===1?" item":" items")+" · demo prices";
+  if(!cart.length){
+    box.innerHTML='<div class="empty"><b>Cart is empty</b>Your essence is waiting.<br>Add a scent from the collection or build your own blend.</div>';
+    return;
+  }
+  box.innerHTML=cart.map(function(i,idx){
+    return '<div class="item"><img src="'+i.img+'" alt="">'+
+      '<div class="info"><h4>'+i.name+'</h4><div class="sub">'+i.sub+'</div>'+
+      '<div class="line"><div class="qty">'+
+      '<button data-act="dec" data-i="'+idx+'" aria-label="Decrease quantity">−</button><b>'+i.qty+'</b>'+
+      '<button data-act="inc" data-i="'+idx+'" aria-label="Increase quantity">+</button></div>'+
+      '<b>'+fmt(i.price*i.qty)+'</b></div>'+
+      '<button class="remove" data-act="rm" data-i="'+idx+'">Remove</button></div></div>';
+  }).join("");
+}
+$("#cartItems").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-act]");if(!b)return;
+  var i=+b.dataset.i,act=b.dataset.act;
+  if(act==="inc")cart[i].qty++;
+  if(act==="dec"){cart[i].qty--;if(cart[i].qty<1)cart.splice(i,1)}
+  if(act==="rm")cart.splice(i,1);
+  renderCart();
+});
+function openCart(){$("#drawer").classList.add("open");$("#overlay").classList.add("open");$("#drawer").setAttribute("aria-hidden","false")}
+function closeCart(){$("#drawer").classList.remove("open");$("#overlay").classList.remove("open");$("#drawer").setAttribute("aria-hidden","true")}
+$("#openCart").addEventListener("click",openCart);
+$("#stickyOpen").addEventListener("click",openCart);
+$("#closeCart").addEventListener("click",closeCart);
+$("#overlay").addEventListener("click",closeCart);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeCart()});
+$("#clearCart").addEventListener("click",function(){cart=[];renderCart();toast("Cart cleared")});
+$("#copyOrder").addEventListener("click",function(){
+  if(!cart.length){toast("Cart is empty — add a scent first");return}
+  var t=cartTotals();
+  var lines=["COMMANDER ESSENCE — order summary (demo prices in PKR)"].concat(
+    cart.map(function(i){return "• "+i.name+" ("+i.sub+") × "+i.qty+" — "+fmt(i.price*i.qty)}),
+    ["Total: "+fmt(t.total)]);
+  var text=lines.join("\n");
+  function done(){toast("Order summary copied")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){fallback()});
+  }else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);
+    ta.select();try{document.execCommand("copy");done()}catch(e){toast("Copy not available on this device")}
+    ta.remove();
+  }
+});
+
+/* ---------- collection cards ---------- */
+(function(){
+  $("#productGrid").innerHTML=PRODUCTS.map(function(p){
+    return '<article class="card reveal"><div class="pic"><span class="tag">'+p.tag+'</span>'+
+      '<img src="'+p.img+'" alt="'+p.alt+'" decoding="async"></div>'+
+      '<div class="body"><h3>'+p.name+'</h3><p class="notes">'+p.notes+'</p>'+
+      '<div class="pyr">'+p.pyr.map(function(n){return "<span>"+n+"</span>"}).join("")+'</div>'+
+      '<div class="row"><div class="price">'+fmt(p.price)+'<small>Demo price · 50 ml</small></div>'+
+      '<button class="add" data-add="'+p.id+'">Add to cart</button></div></div></article>';
+  }).join("");
+  document.querySelectorAll("[data-add]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var p=PRODUCTS.filter(function(x){return x.id===b.dataset.add})[0];
+      addToCart({key:p.id,name:p.name,sub:"Eau de Parfum · 50 ml · "+p.pyr.join(" · "),price:p.price,img:p.img});
+    });
+  });
+  /* re-observe freshly added cards */
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}});
+  },{threshold:0.05,rootMargin:'0px 0px 120% 0px'});
+  document.querySelectorAll(".card.reveal").forEach(function(el){io.observe(el)});
+})();
+
+/* ---------- fragrance studio ---------- */
+(function(){
+  var CHARACTERS=[
+    {id:"amber",name:"Amber Oud Royale",img:"__IMG0__",premium:0,desc:"warm & bold"},
+    {id:"rose",name:"Rose Noir",img:"__IMG1__",premium:-300,desc:"dark & elegant"},
+    {id:"citrus",name:"Citrus Command",img:"__IMG2__",premium:-900,desc:"fresh & sharp"}
+  ];
+  var NOTES={
+    top:["Saffron","Bergamot","Blackcurrant","Cardamom"],
+    heart:["Rose","Oud","Neroli","Jasmine"],
+    base:["Amber","Musk","Cedar","Leather"]
+  };
+  var SIZES=[{ml:30,price:5499},{ml:50,price:8499},{ml:100,price:12999}];
+  var INTENSITY=[
+    {label:"Soft",add:0,long:"4–6 hours",longPct:38,proj:"Close",projPct:34},
+    {label:"Balanced",add:600,long:"8–10 hours",longPct:66,proj:"Strong",projPct:68},
+    {label:"Intense",add:1200,long:"12+ hours",longPct:94,proj:"Beast mode",projPct:96}
+  ];
+  var state={character:CHARACTERS[0],top:"Saffron",heart:"Rose",base:"Amber",size:SIZES[1],intensity:1};
+
+  function chipGroup(el,items,labelFn,subFn,isOn,onPick){
+    el.innerHTML=items.map(function(it,i){
+      return '<button class="chip" data-i="'+i+'" aria-pressed="'+(isOn(it)?"true":"false")+'">'+labelFn(it)+
+        (subFn?'<small>'+subFn(it)+'</small>':'')+'</button>';
+    }).join("");
+    el.querySelectorAll(".chip").forEach(function(b){
+      b.addEventListener("click",function(){onPick(items[+b.dataset.i]);refresh();});
+    });
+  }
+  function price(){
+    return Math.max(2999,state.size.price+state.character.premium+INTENSITY[state.intensity].add);
+  }
+  function refresh(){
+    chipGroup($("#characterChips"),CHARACTERS,function(c){return c.name},function(c){return c.desc},
+      function(c){return c.id===state.character.id},function(c){state.character=c});
+    ["top","heart","base"].forEach(function(layer){
+      chipGroup($("#"+layer+"Chips"),NOTES[layer],function(n){return n},null,
+        function(n){return state[layer]===n},function(n){state[layer]=n});
+    });
+    chipGroup($("#sizeChips"),SIZES,function(s){return s.ml+" ml"},function(s){return fmt(s.price)},
+      function(s){return s.ml===state.size.ml},function(s){state.size=s});
+    var img=$("#studioImg");
+    if(img.getAttribute("src")!==state.character.img){
+      img.style.opacity="0";
+      setTimeout(function(){img.src=state.character.img;img.onload=function(){img.style.opacity="1"};
+        setTimeout(function(){img.style.opacity="1"},350)},180);
+    }
+    $("#blendName").textContent=state.character.name;
+    $("#blendNotes").textContent=state.top+" · "+state.heart+" · "+state.base+"  —  "+INTENSITY[state.intensity].label+" intensity";
+    $("#longevityText").textContent=INTENSITY[state.intensity].long;
+    $("#longevityFill").style.width=INTENSITY[state.intensity].longPct+"%";
+    $("#projectionText").textContent=INTENSITY[state.intensity].proj;
+    $("#projectionFill").style.width=INTENSITY[state.intensity].projPct+"%";
+    $("#studioPrice").innerHTML=fmt(price())+"<small>Demo price · "+state.size.ml+" ml · "+INTENSITY[state.intensity].label+"</small>";
+  }
+  $("#intensity").addEventListener("input",function(){state.intensity=+this.value;refresh()});
+  $("#addBlend").addEventListener("click",function(){
+    addToCart({
+      key:"blend-"+state.character.id+"-"+state.top+"-"+state.heart+"-"+state.base+"-"+state.size.ml+"-"+state.intensity,
+      name:state.character.name+" — Custom Blend",
+      sub:state.top+" · "+state.heart+" · "+state.base+" · "+state.size.ml+" ml · "+INTENSITY[state.intensity].label,
+      price:price(),img:state.character.img
+    });
+    openCart();
+  });
+  refresh();
+})();
+
+renderCart();
+</script>
+<script src="imgs0.js"></script><script src="imgs1.js"></script><script>(function(){function fix(){document.querySelectorAll('img').forEach(function(im){var s=im.getAttribute('src')||'';var m=s.match(/__IMG(\d+)__/);if(m&&window.__IMGS[m[1]])im.src=window.__IMGS[m[1]];});document.querySelectorAll('[style]').forEach(function(el){var st=el.getAttribute('style');if(st&&st.indexOf('__IMG')>-1)el.setAttribute('style',st.replace(/__IMG(\d+)__/g,function(_,n){return window.__IMGS[n]||'';}));});}document.addEventListener('DOMContentLoaded',fix);setInterval(fix,800);})();</script></body>
+</html>
